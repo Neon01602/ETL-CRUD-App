@@ -47,6 +47,7 @@ export default function App() {
       });
       setUser(result.user);
       setProfile({ name: result.user.name || "", phone: "", bio: "" });
+      await refresh();
       setMessage(mode === "login" ? "Welcome back." : "Account created successfully.");
     });
   };
