@@ -1,0 +1,18 @@
+CREATE DATABASE IF NOT EXISTS etl_crud_app
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE etl_crud_app;
+
+CREATE TABLE IF NOT EXISTS users (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(80) NOT NULL,
+  email VARCHAR(254) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  phone VARCHAR(25) NULL,
+  bio VARCHAR(500) NULL,
+  profile_image_key VARCHAR(512) NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_users_updated_at (updated_at),
+  INDEX idx_users_created_at (created_at)
+);
